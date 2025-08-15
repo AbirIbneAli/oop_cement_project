@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.surmacement.Sales_Agent.SalesAgentDashboardController">
+    <padding>
+        <Insets bottom="20.0" left="25.0" right="25.0" top="25.0" />
+    </padding>
+
+    <Label text="Sales Agent Dashboard">
+        <font>
+            <Font name="System Bold" size="24.0" />
+        </font>
+    </Label>
+
+    <Label text="Welcome! Here are your key sales tools." />
+
+    <GridPane hgap="20" vgap="15" alignment="CENTER">
+        <!-- Sales Orders & Customers Section -->
+        <VBox alignment="TOP_CENTER" spacing="10.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label style="-fx-font-weight: bold;" text="Sales Orders &amp; Customers" />
+            <Button onAction="#handleCreateSalesOrder" prefWidth="250.0" text="Create New Sales Order" />
+            <Button onAction="#handleGenerateSalesInvoice" prefWidth="250.0" text="Generate Sales Invoice" />
+            <Button onAction="#handleCheckProductAvailability" prefWidth="250.0" text="Check Product Availability" />
+            <Button onAction="#handleAddCustomerRecord" prefWidth="250.0" text="Add New Customer Record" />
+            <Button onAction="#handleCancelSalesOrder" prefWidth="250.0" text="Cancel Sales Order" />
+        </VBox>
+
+        <!-- Customer Service & Reporting Section -->
+        <VBox alignment="TOP_CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label style="-fx-font-weight: bold;" text="Customer Service &amp; Reporting" />
+            <Button onAction="#handleTrackOrderDelivery" prefWidth="250.0" text="Track Order Delivery Status" />
+            <Button onAction="#handleRaiseCustomerComplaint" prefWidth="250.0" text="Raise Customer Complaint" />
+            <Button onAction="#handleSearchCustomer" prefWidth="250.0" text="Search Customer by Phone Number" />
+        </VBox>
+    </GridPane>
+
+    <!-- Logout button -->
+    <Button onAction="#handleLogoutButtonAction" prefWidth="200.0" text="Logout" style="-fx-background-color: #f44336; -fx-text-fill: white;" />
+</VBox>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+<?import java.lang.String?>
+
+<GridPane alignment="CENTER" hgap="10" vgap="10" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.surmacement.Sales_Agent.CreateSalesOrderController">
+    <padding>
+        <Insets bottom="20.0" left="25.0" right="25.0" top="25.0" />
+    </padding>
+
+    <Label text="Create New Sales Order" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="0">
+        <font>
+            <Font name="System Bold" size="24.0" />
+        </font>
+    </Label>
+
+    <Label text="Customer Name:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+    <TextField fx:id="customerNameField" promptText="e.g., John Doe" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+    <Label text="Order Date:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+    <DatePicker fx:id="orderDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+    <Label text="Product Type:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+    <ComboBox fx:id="productTypeComboBox" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+        <items>
+            <FXCollections fx:factory="observableArrayList">
+                <String fx:value="Standard Cement" />
+                <String fx:value="Rapid Hardening Cement" />
+                <String fx:value="White Cement" />
+            </FXCollections>
+        </items>
+    </ComboBox>
+
+    <Label text="Quantity (Bags):" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+    <TextField fx:id="quantityField" promptText="e.g., 500" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+    <Label text="Shipping Address:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+    <TextArea fx:id="shippingAddressArea" promptText="123 Main St, Anytown" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+    <HBox alignment="CENTER" spacing="10.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.rowIndex="6">
+        <Button onAction="#handleCreateOrderButtonAction" text="Create Order" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" />
+        <Button onAction="#handleBackButtonAction" text="Back to Dashboard" style="-fx-background-color: #f44336; -fx-text-fill: white;" />
+    </HBox>
+
+    <Label fx:id="messageLabel" alignment="CENTER" maxWidth="1.7976931348623157E308" textFill="#e40909" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="7" />
+</GridPane>

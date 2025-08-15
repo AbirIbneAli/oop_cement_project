@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.surmacement.Operations_Manager.OperationsManagerDashboardController">
+    <padding>
+        <Insets bottom="20.0" left="25.0" right="25.0" top="25.0" />
+    </padding>
+
+    <Label text="Operations Manager Dashboard">
+        <font>
+            <Font name="System Bold" size="24.0" />
+        </font>
+    </Label>
+
+    <Label text="Welcome! Here are your key operational tools." />
+
+    <GridPane hgap="20" vgap="15" alignment="CENTER">
+        <!-- Production & Planning Section -->
+        <VBox alignment="TOP_CENTER" spacing="10.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label style="-fx-font-weight: bold;" text="Production &amp; Planning" />
+            <Button onAction="#handleScheduleProduction" prefWidth="250.0" text="Schedule Cement Production" />
+            <Button onAction="#handleAllocateRawMaterials" prefWidth="250.0" text="Allocate Raw Materials" />
+            <Button onAction="#handleManageShiftAllocation" prefWidth="250.0" text="Manage Shift Allocation" />
+        </VBox>
+
+        <!-- Monitoring & Maintenance Section -->
+        <VBox alignment="TOP_CENTER" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label style="-fx-font-weight: bold;" text="Monitoring &amp; Maintenance" />
+            <Button onAction="#handleMonitorEquipment" prefWidth="250.0" text="Monitor Equipment Status" />
+            <Button onAction="#handleApproveMaintenanceRequests" prefWidth="250.0" text="Approve Maintenance Requests" />
+            <Button onAction="#handleReviewSafetyLogs" prefWidth="250.0" text="Review Safety Compliance Logs" />
+        </VBox>
+
+        <!-- Reporting & Analysis Section -->
+        <VBox alignment="TOP_CENTER" spacing="10.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label style="-fx-font-weight: bold;" text="Reporting &amp; Analysis" />
+            <Button onAction="#handleAnalyzeProductionReport" prefWidth="250.0" text="Analyze Production Output Report" />
+            <Button onAction="#handleForecastDemand" prefWidth="250.0" text="Forecast Cement Demand" />
+        </VBox>
+    </GridPane>
+
+    <!-- Logout button -->
+    <Button onAction="#handleLogoutButtonAction" prefWidth="200.0" text="Logout" style="-fx-background-color: #f44336; -fx-text-fill: white;" />
+</VBox>
